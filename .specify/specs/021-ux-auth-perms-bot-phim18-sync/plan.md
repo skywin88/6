@@ -1,0 +1,15 @@
+# Plan 021: Wave Execution & File Ownership
+
+## Dot 1 (Parallel Workers: W1-A Backend Personas/99Phim, W1-B Auth/Deploy, W1-C Mobile/Duyet/Phim18 Search)
+- **W1-A**: `backend/.../adult/AdultCreatorPersonas.java` (new), `AdultR2SyncService.java`, `AdultModerationService.java`, `AdultDiscoveryService.java`, `AdultLeaderboardService.java`, `BotHistoryService.java` (fix `99Phim`), `frontend/src/lib/adult-api.ts` (`videoCount`), `frontend/src/lib/studio-types.ts` (sanitize `navFooter.footerText`).
+- **W1-B**: `deploy.sh`, `frontend/src/lib/proxy-headers.ts` (`resolveCookieDomain`), `frontend/src/app/api/auth/session/route.ts`, `frontend/src/app/api/auth/pulse/route.ts`, `frontend/src/app/api/auth/avatar/route.ts`.
+- **W1-C**: `frontend/src/app/(adult)/phim18/tai-khoan/page.tsx`, `frontend/src/components/ui/AvatarWithFrame.tsx`, `frontend/src/components/layout/SiteFooter.tsx`, `frontend/src/app/duyet/page.tsx`, `frontend/src/components/movie/BrowseFilterBar.tsx`, `frontend/src/components/adult/AdultCatalogBrowser.tsx`, `frontend/src/components/adult/AdultShellChrome.tsx`, `frontend/src/app/(adult)/phim18/page.tsx`, `frontend/src/app/(adult)/phim18/tim-kiem/page.tsx`.
+
+## Dot 2 (Parallel Workers: W2-A Watch/Hero/Glow/Smoke/Exit, W2-B Leaderboard Podium + Top 100 + Prev Winners)
+- **W2-A**: `frontend/src/app/globals.css`, `frontend/src/hooks/useExitWatchGuard.ts` (new), `frontend/src/components/watch/ExitWatchModal.tsx` (new), `frontend/src/components/watch/MovieWatchClient.tsx`, `frontend/src/components/watch/MovieInfoClient.tsx`, `frontend/src/components/movie/FeaturedSpotlightStrip.tsx`, `frontend/src/components/watch/ShortDramaPlayer.tsx`.
+- **W2-B**: `backend/.../adult/leaderboard/AdultLeaderboardController.java`, `AdultLeaderboardService.java` (`period`, Top 100 cap, `previousWinners` snapshot JSON), `frontend/src/lib/adult-types.ts`, `frontend/src/lib/adult-api.ts`, `frontend/src/app/(adult)/phim18/bang-xep-hang/page.tsx`.
+
+## Dot 3 (Parallel Workers: W3-A Viewer Permissions Matrix, W3-B AI Bot Upgrade, W3-C AdultWatchClient Sync)
+- **W3-A**: `backend/.../service/admin/ViewerPermissionsModels.java` (new), `ViewerPermissionsService.java` (new), `PublicStreamingController.java`, `AdminStreamingAndMoviesController.java`, enforcement wiring in `AdminStateAdsExtension.java`, `WatchRoomService.java`, `BotHistoryService.java`, `ViewerAuthService.java`, `CommunityForumService.java`, `ShortDramaService.java`, `frontend/src/app/api/admin/viewer-permissions/route.ts` (new), `frontend/src/components/admin/users/ViewerPermissionsPanel.tsx` (new), `UsersWorkspace.tsx`, `admin-api.ts`, `VideoPlayer.tsx`/`usePlayer.ts` (`maxQuality` cap).
+- **W3-B**: `frontend/src/lib/bot-site-faq.ts` (new), `frontend/src/app/api/bot/recommend/route.ts`, `frontend/src/components/social/VuaPhimBotPane.tsx`, `backend/.../BotHistoryService.java` (FAQ + playful prompt).
+- **W3-C**: `frontend/src/components/adult/AdultWatchClient.tsx` (theme token sync, unified controls/action bar, `useExitWatchGuard`).
